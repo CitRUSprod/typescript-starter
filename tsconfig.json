@@ -1,6 +1,7 @@
 {
+    "$schema": "https://json.schemastore.org/tsconfig",
     "compilerOptions": {
-        "moduleResolution": "node",
+        "moduleResolution": "bundler",
         "target": "esnext",
         "module": "esnext",
         "strict": true,
@@ -11,10 +12,10 @@
         "skipLibCheck": true,
         "verbatimModuleSyntax": true,
         "noUncheckedIndexedAccess": true,
-        "baseUrl": "src",
         "paths": {
-            "$/*": ["*"]
-        }
+            "$/*": ["./src/*"]
+        },
+        "types": ["node"]
     },
     "exclude": ["node_modules", "dist"]
 }
