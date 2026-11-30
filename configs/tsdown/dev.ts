@@ -1,5 +1,5 @@
 import defu from "defu"
-import { defineConfig } from "tsup"
+import { defineConfig } from "tsdown"
 
 import baseConfig from "./base"
 

@@ -53,15 +53,6 @@ const config = [
             "prettier/prettier": [2, { parser: "markdown" }]
         }
     },
-    {
-        files: ["**/*.html"],
-        languageOptions: {
-            parser: anyParser
-        },
-        rules: {
-            "prettier/prettier": [2, { parser: "html" }]
-        }
-    },
     prettierConfig
 ]
 
