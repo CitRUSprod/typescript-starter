@@ -1,0 +1,17 @@
+import path from "node:path"
+
+import { defineConfig } from "vitest/config"
+
+export default defineConfig({
+    resolve: {
+        alias: {
+            $: path.join(import.meta.dirname, "src")
+        }
+    },
+    test: {
+        globals: true,
+        environment: "node",
+        include: ["**/*.test.ts"],
+        exclude: ["**/node_modules", "**/dist"]
+    }
+})

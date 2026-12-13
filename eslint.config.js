@@ -3,6 +3,7 @@ import typescriptConfig from "@citrus-linting/eslint-config/typescript"
 import anyParser from "any-eslint-parser"
 import prettierConfig from "eslint-config-prettier"
 import prettier from "eslint-plugin-prettier"
+import globals from "globals"
 
 const prettierRules = {
     "prettier/prettier": 2,
@@ -26,6 +27,14 @@ const config = [
     },
     ...baseConfig,
     ...typescriptConfig,
+    {
+        files: ["**/*.test.ts"],
+        languageOptions: {
+            globals: {
+                ...globals.vitest
+            }
+        }
+    },
     {
         files: ["**/*.json"],
         languageOptions: {

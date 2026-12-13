@@ -51,7 +51,13 @@ Format with formatters:
 pnpm format
 ```
 
-Validate types and lint code:
+Run unit tests with `vitest`:
+
+```sh
+pnpm test:unit
+```
+
+Validate types, lint code and run unit tests:
 
 ```sh
 pnpm validate
