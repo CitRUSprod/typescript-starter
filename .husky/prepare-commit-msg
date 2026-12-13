@@ -1,8 +1,12 @@
 #!/usr/bin/env sh
 
-if [ "$2" = "amend" ]; then
+# git passes "commit" on --amend (and also with -c/-C);
+# with --amend -m the source becomes "message" — indistinguishable from the hook.
+# Narrowing the check to "$3" = "HEAD" is not possible: with --amend -c/-C <commit>
+# the third argument is <commit> itself, and such an amend would pass.
+if [ "$2" = "commit" ]; then
     echo "git commit --amend is forbidden! History must not be rewritten."
-    echo "Create a new commit instead of modifying an existing one."
+    echo "Create a new commit instead of changing an existing one."
     exit 1
 fi
 

@@ -16,13 +16,14 @@
         "eslint:fix:all": "pnpm eslint:all --fix",
         "lint": "pnpm eslint:all",
         "format": "pnpm eslint:fix:all",
-        "validate": "pnpm check-types && pnpm lint",
+        "test:unit": "vitest --run",
+        "validate": "pnpm check-types && pnpm lint && pnpm test:unit",
         "prepare": "husky"
     },
-    "packageManager": "pnpm@12.23.0",
+    "packageManager": "pnpm@12.29.0",
     "engines": {
-        "node": "26.13.1",
-        "pnpm": "12.23.0"
+        "node": "26.15.0",
+        "pnpm": "12.29.0"
     },
     "config": {
         "commitizen": {
@@ -59,7 +60,8 @@
         "tsdown": "0.23.7",
         "tsx": "4.23.15",
         "typescript": "6.0.3",
-        "typescript-eslint": "8.74.0"
+        "typescript-eslint": "8.74.0",
+        "vitest": "5.1.2"
     },
     "dependencies": {
         "dotenv": "18.0.10",

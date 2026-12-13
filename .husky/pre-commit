@@ -2,10 +2,19 @@
 
 BRANCH=$(git branch --show-current)
 
-if [ "$BRANCH" = "master" ] || [ "$BRANCH" = "main" ]; then
-    echo "Commits to branch \"$BRANCH\" are FORBIDDEN!"
-    echo "Create a feature branch and open a Pull Request."
+if [ -z "$BRANCH" ]; then
+    echo "Detached HEAD: commits are FORBIDDEN. Switch to a branch."
     exit 1
 fi
 
-pnpx lint-staged
+if [ "$BRANCH" = "master" ] || [ "$BRANCH" = "main" ]; then
+    # The first commit in an empty repository is allowed (HEAD does not exist yet)
+    if git rev-parse --verify -q HEAD >/dev/null; then
+        echo "Commits to branch \"$BRANCH\" are FORBIDDEN!"
+        echo "Create a feature branch and open a Pull Request."
+        exit 1
+    fi
+    echo "The first commit to branch \"$BRANCH\" is allowed."
+fi
+
+pnpm exec lint-staged

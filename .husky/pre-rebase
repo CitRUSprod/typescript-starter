@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
 
-echo "Rebase is forbidden! History must not be overwritten."
+echo "Rebase is forbidden! History must not be rewritten."
 echo "Use git merge to get the changes."
 exit 1
