@@ -2,6 +2,11 @@
 
 BRANCH=$(git branch --show-current)
 
+if [ -z "$BRANCH" ]; then
+    echo "Detached HEAD: merge is FORBIDDEN. Switch to a branch."
+    exit 1
+fi
+
 if [ "$BRANCH" = "master" ] || [ "$BRANCH" = "main" ]; then
     echo "Merge into branch \"$BRANCH\" is FORBIDDEN!"
     echo "Create a feature branch and open a Pull Request."
