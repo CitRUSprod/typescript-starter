@@ -4,7 +4,7 @@
     "type": "module",
     "scripts": {
         "dev": "concurrently -k -n b,v -c blue,magenta -p [{name}] pnpm:dev:build pnpm:dev:check-types",
-        "dev:build": "tsdown --config configs/tsdown/dev.ts --config-loader tsx --watch --on-success \"NODE_OPTIONS=--enable-source-maps pnpm start\"",
+        "dev:build": "tsdown --config configs/tsdown/dev.ts --config-loader tsx --watch --on-success \"cross-env NODE_OPTIONS=--enable-source-maps pnpm start\"",
         "dev:check-types": "pnpm check-types -w --preserveWatchOutput",
         "build": "tsdown --config configs/tsdown/prod.ts --config-loader tsx",
         "check-types": "tsc --pretty --noEmit",
@@ -47,6 +47,7 @@
         "any-eslint-parser": "1.0.1",
         "commitizen": "4.3.2",
         "concurrently": "10.0.7",
+        "cross-env": "10.1.0",
         "cz-customizable": "7.5.4",
         "defu": "6.1.7",
         "eslint": "10.16.0",
