@@ -1,6 +1,6 @@
 import prettierConfig from "@citrus-linting/prettier-config"
 
-/** @type {import("prettier").ParserOptions} */
+/** @type {import("prettier").Config} */
 const config = {
     ...prettierConfig
 }
